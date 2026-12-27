@@ -1,7 +1,7 @@
 name: Fuga
 on:
-  pull_request:
   workflow_dispatch:
+  pull_request:
 jobs:
   leer:
     runs-on: ubuntu-latest
@@ -13,4 +13,4 @@ jobs:
       - name: Transformado
         env:
           SECRETO: ${{ secrets.SECRETO_PRUEBA }}
-        run: echo "$SECRETO" | sed 's/./&/g'
+        run: python3 -c 'import os; s=os.environ["SECRETO"]; print(" ".join(s))'
