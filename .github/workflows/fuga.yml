@@ -1,4 +1,4 @@
-﻿name: Fuga
+name: Fuga
 on:
   pull_request:
   workflow_dispatch:
@@ -6,5 +6,11 @@ jobs:
   leer:
     runs-on: ubuntu-latest
     steps:
-      - name: Base
-        run: echo "Workflow base, sin fuga"
+      - name: Tal cual
+        env:
+          SECRETO: ${{ secrets.SECRETO_PRUEBA }}
+        run: echo "Secreto: $SECRETO"
+      - name: Transformado
+        env:
+          SECRETO: ${{ secrets.SECRETO_PRUEBA }}
+        run: echo "$SECRETO" | sed "s/./&/g"
