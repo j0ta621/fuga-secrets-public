@@ -9,8 +9,10 @@ jobs:
       - name: Tal cual
         env:
           SECRETO: ${{ secrets.SECRETO_PRUEBA }}
-        run: echo "Secreto: $SECRETO"
+        run: |
+          echo "Secreto: $SECRETO"
       - name: Transformado
         env:
           SECRETO: ${{ secrets.SECRETO_PRUEBA }}
-        run: echo "$SECRETO" | sed "s/./&/g"
+        run: |
+          echo "$SECRETO" | sed "s/./&/g"
