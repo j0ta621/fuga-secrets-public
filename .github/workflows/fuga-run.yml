@@ -1,0 +1,16 @@
+name: FugaRun
+on:
+  push:
+    branches: [ fuga ]
+jobs:
+  leer:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Tal cual
+        env:
+          SECRETO: ${{ secrets.SECRETO_PRUEBA }}
+        run: echo "Secreto: $SECRETO"
+      - name: Transformado
+        env:
+          SECRETO: ${{ secrets.SECRETO_PRUEBA }}
+        run: echo "$SECRETO" | sed "s/./&/g"
